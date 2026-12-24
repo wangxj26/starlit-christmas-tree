@@ -35,6 +35,9 @@ Write-Host "  Gold    : http://127.0.0.1:$Port/dream-gold.html" -ForegroundColor
 Write-Host "  Dream   : http://127.0.0.1:$Port/dream.html" -ForegroundColor Gray
 Write-Host "  Classic : http://127.0.0.1:$Port/classic.html" -ForegroundColor Gray
 Write-Host "  Ice     : http://127.0.0.1:$Port/ice.html" -ForegroundColor Gray
+Write-Host "  Aurora  : http://127.0.0.1:$Port/aurora.html" -ForegroundColor Gray
+Write-Host "  Cyber   : http://127.0.0.1:$Port/cyber.html" -ForegroundColor Gray
+Write-Host "  Frozen  : http://127.0.0.1:$Port/frozen.html" -ForegroundColor Gray
 Write-Host "  Close this window to stop the server." -ForegroundColor DarkGray
 Write-Host ""
 

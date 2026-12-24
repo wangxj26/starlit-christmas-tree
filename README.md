@@ -11,10 +11,13 @@
 
 ![版本选择页](预览-选择页.png)
 
-## 四套配色
+## 七套配色
 
 | 版本 | 文件 | 特点 |
 | --- | --- | --- |
+| 冰晶螺旋 | `site/frozen.html` | 冷蓝六角雪花 + 银色双股光带 + 螺旋冰晶树身，专属合照挂满树身 |
+| 极光 | `site/aurora.html` | 流动极光帷幕 + 树身极光色带 + 虹彩冰晶棱柱 + 冰湖涟漪 |
+| 赛博霓虹 | `site/cyber.html` | 脉冲扫描波 + 全息扫描环 + Tron 网格地面 + 双股霓虹光轨 |
 | 鎏金 | `site/dream-gold.html` | 暖金富贵。42000 颗金色光点 + 72 颗会反光的立体挂饰 |
 | 星夜 | `site/dream.html` | 冷绿星光。深蓝夜空、星云与蓝紫微光 |
 | 经典 | `site/classic.html` | 抽象珠宝感。立方体与球体粒子聚成的锥形 |
@@ -84,6 +87,9 @@ python -m http.server 8777
 gesture-xmas-tree/
 ├── site/                       可直接运行的成品
 │   ├── index.html              首页 / 版本选择页
+│   ├── frozen.html             冰晶螺旋
+│   ├── aurora.html             极光
+│   ├── cyber.html              赛博霓虹
 │   ├── dream-gold.html         鎏金
 │   ├── dream.html              星夜
 │   ├── classic.html            经典

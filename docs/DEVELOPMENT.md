@@ -424,3 +424,53 @@ wasm 只在用户点击「授权摄像头」后才加载，不影响首屏；保
 **教训**：`importmap` 看起来很现代，但它的兼容性边界（iOS 16.4）比
 ES Module 本身（iOS 11）窄得多。面向国内移动端、尤其是微信/QQ 内置浏览器时，
 宁可用相对路径，不要用裸说明符。
+
+---
+
+## 十五、新增「极光」与「赛博霓虹」（2026-12-24）
+
+两版都以 `dream-gold.html` 为基底，**只重写视觉层**：手势阈值、状态机、照片云、
+`H`/`D` 键、看门狗、移动端降档、import 路径全部原样保留，手感与前四版一致。
+选择页 `index.html` 的 `THEMES` 追加三条（极光 / 赛博霓虹 / 冰晶螺旋），
+数字键 5 / 6 / 7 直达，原 1~4 编号不变。
+
+### 15.1 极光 `aurora.html`
+
+| 维度 | 实现 |
+| --- | --- |
+| 天空 | 新增 `createAuroraCurtains()`：3 层大平面 + 自定义片元着色器，多频正弦 + 竖条纹 + 上下柔衰减，青绿→冰蓝→紫罗兰，共用 `TREE_UNIFORMS.uTime` 驱动 |
+| 树体 | `TREE_VERT` 输出 `vBand`（按高度与相位流动），`TREE_FRAG` 中把青绿↔蓝紫极光色带混入 `aColor` 并做亮度波纹，不增加任何 CPU 开销 |
+| 挂饰 | 八面体 + `MeshPhysicalMaterial`（clearcoat + iridescence），竖向拉长成冰晶棱柱；顶星改 8 芒 |
+| 灯带 / 地面 | 双股交错青绿/紫蓝螺旋光轨；冰湖光池 + 3 圈循环扩散的涟漪环 |
+| 烟花 / UI | 极光青/冰蓝/紫罗兰/银白；冰青渐变标题与玻璃拟态设置框 |
+
+### 15.2 赛博霓虹 `cyber.html`
+
+| 维度 | 实现 |
+| --- | --- |
+| 树体 | `TREE_VERT` 计算 `vPulse = exp(-pow((fract(hNorm*2.2 - uTime*0.22) - 0.5)*9.0, 2.0))`，一道脉冲沿树身向上循环扫过，经过处粒子放大 55% 并提亮；`TREE_FRAG` 推向电光白 |
+| 全息环 | `createHoloRings()`：4 道 Torus 环，上下浮动 + 自转，随 `solid = 1 - uMorph` 淡出，散开时不会残留 |
+| 地面 | `createGridFloor()`：自定义着色器 Tron 网格，`fwidth` 抗锯齿 + 径向衰减 + 向外扩散扫描波；`extensions: { derivatives: true }` 保证 WebGL1 可用 |
+| 光轨 / 微粒 | 双股反向青/品红光轨 + 悬浮八面体数据晶体；飘雪改为**上升**的数据微粒（animate 中取 `Math.abs(vel)` 并反向回绕） |
+| 烟花 / UI | 电光青/品红/电紫/荧光绿；青→品红渐变标题 + 霓虹描边 |
+
+### 15.3 调参要点
+
+- 加色混合下两版都把 Bloom 阈值压到 0.44 / 0.38（鎏金 0.50），但点 alpha 仍保持 `a * 0.20 * uAlpha`——先定 alpha 与阈值，最后才动曝光，避免重演"整棵树一坨白"。
+- 所有附加装饰件（第二股光轨、全息环）都挂 `userData.baseOpacity` 并在 `animate()` 里乘 `solid`，否则散开态会留下悬空的环和灯带。
+- `h1` 换色必须覆写 `background-image` 并重声明 `-webkit-background-clip: text`（见第七节坑 1）。
+
+### 15.4 冰晶螺旋 `frozen.html`（参考抖音 Debbievv 作品）
+
+参考作品特征：冷蓝雪花、银色光带、像把树封进冰里，支持隔空手势控树与上传专属合照挂树。
+视觉层按此重写，交互层不变：
+
+| 维度 | 实现 |
+| --- | --- |
+| 冷蓝雪花 | `makeSnowflakeTexture()` 用 Canvas 2D 画六角雪花（主枝 + 两组分枝 + 蓝色光晕）作 `PointsMaterial.map`，1500 片、size 0.85，取代圆点光晕 |
+| 螺旋冰晶 | `TREE_VERT` 计算 `vSpiral = pow(max(0, sin(atan(z,x)*2 + hNorm*36 - uTime*0.30)), 6.0)`，`TREE_FRAG` 混入银白并提亮，形成沿树身缠绕的亮纹 |
+| 银带 | 双股错位螺旋银管 + 620/420 颗银白灯珠；聚合时同样随 `solid` 淡出 |
+| 合照挂树 | `Particle` 构造里对 `PHOTO` 用黄金角（`seq * 2.39996`）把 `posTree` 放到树身外圈 `rMax + 1.15`，并在 `TREE` 态调用 `mesh.lookAt(camera.position)` 让照片始终朝镜头；散开与捏合放大的逻辑不变 |
+| 氛围细节 | 六角冰晶顶星、抛光银球 + 冰蓝棱晶挂饰、左下角 `#code-panel` 四行伪代码彩蛋（纳入 `H` 键隐藏列表） |
+
+**取舍**：`frozen.html` 与 `ice.html` 都是冷蓝冰晶，但路线不同——`ice` 是 1800 个 Mesh 的珠宝冰雕，`frozen` 是 42000 点精灵 + 银带 + 合照挂树，后者更贴合「发给朋友」的分享场景。
