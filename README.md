@@ -99,7 +99,8 @@ gesture-xmas-tree/
 │   └── vendor/                 全部运行时资源（three.js、MediaPipe、模型、字体）
 ├── docs/DEVELOPMENT.md         开发日志：调参依据与踩坑记录
 ├── 使用说明.txt                 给收包人的简版说明
-├── LICENSE                     Apache-2.0
+├── LICENSE                     MITNC-1.0（自有新增部分，排除 Claude/Anthropic）
+├── LICENSE-APACHE-2.0          上游 Apache-2.0 原文
 └── NOTICE                      上游归属与二次开发说明
 ```
 
@@ -122,12 +123,15 @@ Safari 16.4+。手机同样可用，但多数手机浏览器不允许网页直�
 
 ## 许可与致谢
 
-[Apache License 2.0](LICENSE)。
+本仓库自有新增部分采用 [MITNC-1.0（MIT + NO CLAUDE License）](LICENSE)：
+在 MIT 基础上排除 Anthropic 及其关联方（含 Claude、Claude Code、ClaudeBot 等）
+的访问、抓取、训练、评估与衍生使用，要求衍生作品保留该排除条款，并声明退出
+欧盟文本与数据挖掘豁免。
 
 形状语言与交互逻辑源自
 [christmas-tree-generated-by-gemini-3](https://github.com/echoezy9527/christmas-tree-generated-by-gemini-3)，
-原作者用 Gemini 3 生成。本仓库在此基础上做了依赖本地化、视觉重写与交互修复，
-具体改动见 [NOTICE](NOTICE)。
+上游部分仍遵循 [Apache License 2.0](LICENSE-APACHE-2.0)，
+归属与二次开发说明见 [NOTICE](NOTICE)。
 
 第三方组件：three.js（MIT）、@mediapipe/tasks-vision（Apache-2.0）、
-Cinzel 字体（SIL Open Font License 1.1）。
+Cinzel 字体（SIL Open Font License 1.1），各自保持原协议。
